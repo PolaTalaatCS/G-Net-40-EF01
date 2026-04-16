@@ -8,16 +8,16 @@ using System.Threading.Tasks;
 
 namespace G_Net_40_EF01
 {
-    public class AppDbContext : DbContext
+    public class AppdbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        protected override void OnConfiguring(DbContextOptionsBuilder dbContext)
         {
-           optionsBuilder.UseSqlServer(
+           dbContext.UseSqlServer(
                  "Server=.;Database=EfCoreConsoleDb;Trusted_Connection=True;TrustServerCertificate=True");
         }
-        public DbSet<Book> Books { get; set; }
-        public DbSet<Author> Authors { get; set; }
-        public DbSet<Category> Categories { get; set; }
+        public DbSet<Book> books { get; set; }
+        public DbSet<Author> authors { get; set; }
+        public DbSet<Category> categories { get; set; }
     }
 }
-        
+    

@@ -7,34 +7,34 @@ namespace G_Net_40_EF01
     {
         static void Main(string[] args)
         {
-            using (var db = new AppDbContext())
+            using (var db = new AppdbContext())
             {
                 db.Database.EnsureCreated();
 
-                if (!db.Categories.Any())
+                if (!db.categories.Any())
                 {
-                    var cat = new Category { Name = "General", Description = "General books", IsActive = true };
-                    var author = new Author { FirstName = "Pola", LastName = "talaat", Email = "pola.sui@hmail.com", Bio = "An author.", DateOfBirth = new DateTime(1980,7,1) };
+                    var cat = new Category { name = "General", description = "General books", isActive = true };
+                    var author = new Author { firstName = "Pola", lastName = "talaat",email = "pola.sui@hmail.com", bio = "An author.", dateOfBirth = new DateTime(1980,7,1) };
                     var book = new Book
                     {
-                        Title = "Getting Started",
-                        ISBN = "300-0-00-0045000-0",
-                        Price = 9.99m,
-                        Year = 2021,
-                        NumberOfPages = 107,
+                        Title = "getting Started",
+                        ISBN = "320-0-00-0045000-0",
+                        Price = 9.91m,
+                        Year = 2011,
+                        NumberOfPages = 207,
                         InStock = true
                     };
 
-                    db.Categories.Add(cat);
-                    db.Authors.Add(author);
-                    db.Books.Add(book);
+                    db.categories.Add(cat);
+                    db.authors.Add(author);
+                    db.books.Add(book);
                     db.SaveChanges();
 
-                    Console.WriteLine("database created");
+                    Console.WriteLine("Database created");
                 }
                 else
                 {
-                    Console.WriteLine("database already exists");
+                    Console.WriteLine("Database already exists");
                 }
             }
         }
